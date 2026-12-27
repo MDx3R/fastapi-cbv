@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: poetry.lock
 
       - name: Verify lock file is up to date
-        run: poetry check --lock
+        run: poetry check --lock --strict
 
       - name: Install dependencies
         run: poetry install --no-interaction --no-ansi
@@ -41,7 +41,7 @@ jobs:
         run: |
           poetry run ruff check .
           poetry run ruff format --check .
-          poetry run mypy src tests
+          poetry run ty check
 
   test:
     name: Tests (Python ${{ matrix.python-version }})
@@ -80,12 +80,10 @@ jobs:
       fail-fast: false
       matrix:
         fastapi-version:
-          - "0.115.0"
-          - "0.120.0"
-          - "0.130.0"
-          - "0.140.0"
-          - "0.150.0"
-          - "0.160.0"
+          - "0.165.0"
+          - "0.166.0"
+          - "0.167.0"
+          - "0.168.0"
           - "0.168.5"
 
     steps:

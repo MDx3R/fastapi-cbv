@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
 
+from fastapi_cbv._cbv import cbv
+from fastapi_cbv._exceptions import (
+    ConfigurationError,
+    FastAPICBVError,
+    RegistrationError,
+)
+
 
 try:
     __version__ = version("fastapi-cbv")
@@ -12,5 +19,9 @@ except PackageNotFoundError:  # pragma: no cover
 
 
 __all__ = [
+    "ConfigurationError",
+    "FastAPICBVError",
+    "RegistrationError",
     "__version__",
+    "cbv",
 ]

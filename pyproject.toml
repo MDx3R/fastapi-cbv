@@ -4,13 +4,19 @@ version = "0.1.0"
 description = "Clean, strictly typed class-based views for FastAPI"
 authors = [{ name = "Dimitry Churilov", email = "d.mdx3r@gmail.com" }]
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 requires-python = ">=3.11,<4.0"
-keywords = ["fastapi", "cbv", "class-based-views", "dependency-injection", "starlette"]
+keywords = [
+    "fastapi",
+    "cbv",
+    "class-based-views",
+    "dependency-injection",
+    "starlette",
+]
 classifiers = [
     "Framework :: FastAPI",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -22,7 +28,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
-dependencies = ["fastapi (>=0.115.0,<1.0.0)"]
+dependencies = ["fastapi (>=0.165.0,<1.0.0)"]
 
 [project.urls]
 Homepage = "https://github.com/MDx3R/fastapi-cbv"
@@ -33,24 +39,23 @@ Issues = "https://github.com/MDx3R/fastapi-cbv/issues"
 packages = [{ include = "fastapi_cbv", from = "src" }]
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
+requires = ["poetry-core>=2.2.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [dependency-groups]
 dev = [
-    "httpx (>=0.28.0,<1.0.0)",
+    "httpx2 (>=2.0.0,<3.0.0)",
     "pytest (>=9.0.2,<10.0.0)",
-    "pytest-asyncio (>=1.3.0,<2.0.0)",
     "pytest-cov (>=7.1.0,<8.0.0)",
     "pre-commit (>=4.5.1,<5.0.0)",
-    "mypy (>=1.15.0,<2.0.0)",
-    "ruff (>=0.15.0,<0.16.0)",
+    "ruff (>=0.15.22,<0.16.0)",
+    "ty (>=1.5.0,<2.0.0)",
 ]
 
 [tool.ruff]
 line-length = 88
 target-version = "py311"
-src = ["src/fastapi_cbv"]
+src = ["src"]
 include = ["*.py", "*.pyi"]
 exclude = ["build", "dist", ".venv", ".git", "__pycache__"]
 
@@ -92,7 +97,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["SLF001", "PLR2004", "D100", "D101", "TC001", "TC002"]
+"tests/**/*.py" = ["SLF001", "PLR2004", "D101", "TC001", "TC002"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -109,29 +114,31 @@ lines-after-imports = 2
 quote-style = "double"
 docstring-code-format = true
 
-[tool.mypy]
-mypy_path = "src"
-explicit_package_bases = true
-python_version = "3.11"
-strict = true
-disallow_any_unimported = true
-show_error_codes = true
-warn_unreachable = true
-enable_error_code = ["ignore-without-code", "redundant-cast", "truthy-bool"]
+[tool.ty.environment]
+python-version = "3.11"
 
-[tool.pyright]
-pythonVersion = "3.11"
-typeCheckingMode = "standard"
-reportUnusedClass = "none"
-reportUnusedFunction = "none"
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+division-by-zero = "error"
+non-exhaustive-match = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
+redundant-cast = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests", "src"]
 addopts = "-ra -q --strict-markers --strict-config --doctest-modules"
 doctest_optionflags = "ELLIPSIS NORMALIZE_WHITESPACE"
-asyncio_mode = "auto"
-asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 source = ["fastapi_cbv"]
@@ -143,6 +150,7 @@ fail_under = 90
 exclude_lines = [
     "pragma: no cover",
     "if TYPE_CHECKING:",
+    "if sys\\.version_info",
     "@overload",
     "@abstractmethod",
     "^\\s*\\.\\.\\.$",

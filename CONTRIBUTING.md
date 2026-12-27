@@ -20,13 +20,13 @@ From the repository root:
 ```bash
 ruff check .
 ruff format --check .
-mypy src tests
+ty check
 pytest
 coverage run -m pytest
 coverage report
 ```
 
-Optional: `pre-commit run --all-files`, `pyright`.
+Optional: `pre-commit run --all-files`.
 
 ## Commits
 

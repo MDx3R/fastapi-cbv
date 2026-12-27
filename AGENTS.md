@@ -24,10 +24,8 @@ Run from the repository root (prefer `poetry run` if the venv is not active):
 ```bash
 ruff check .
 ruff format --check .
-mypy src tests
+ty check
 ```
-
-Pyright / Pylance uses [pyrightconfig.json](pyrightconfig.json).
 
 ## Tests
 
@@ -53,5 +51,5 @@ Update `SPEC.md` and `REFERENCE.md` whenever user-visible behavior or the public
 ## Design principles
 
 - Keep the implementation flat, direct, and easy to read. Prefer explicit repetition over deep inheritance or speculative abstractions.
-- Strict typing (`mypy --strict`, `pyright` strict, `py.typed`).
+- Strict typing (`ty`, `py.typed`).
 - Google-style docstrings with doctest examples on public APIs.
