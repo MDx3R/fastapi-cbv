@@ -1,5 +1,5 @@
 [project]
-name = "fastapi-cbv"
+name = "fastapi-cbvs"
 version = "0.1.0"
 description = "Clean, strictly typed class-based views for FastAPI"
 authors = [{ name = "Dimitry Churilov", email = "d.mdx3r@gmail.com" }]

@@ -6,7 +6,7 @@ Instructions for AI coding agents and humans working in this repository.
 
 | Item              | Value            |
 | ----------------- | ---------------- |
-| Distribution name | `fastapi-cbv`    |
+| Distribution name | `fastapi-cbvs`   |
 | Python import     | `fastapi_cbv`    |
 | Source            | `src/fastapi_cbv/` |
 | Tests             | `tests/`         |

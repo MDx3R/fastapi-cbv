@@ -13,7 +13,7 @@ from fastapi_cbv._exceptions import (
 
 
 try:
-    __version__ = version("fastapi-cbv")
+    __version__ = version("fastapi-cbvs")
 except PackageNotFoundError:  # pragma: no cover
     __version__ = "0.0.0+unknown"
 

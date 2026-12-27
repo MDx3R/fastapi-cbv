@@ -1,5 +1,5 @@
 ![Checks](https://github.com/MDx3R/fastapi-cbv/actions/workflows/ci.yml/badge.svg)
-![PyPI](https://img.shields.io/pypi/v/fastapi-cbv.svg)
+![PyPI](https://img.shields.io/pypi/v/fastapi-cbvs.svg)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14%20%7C%203.15-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
@@ -12,7 +12,7 @@ Public API and behavioral rules are documented in [REFERENCE.md](REFERENCE.md) a
 ## Installation
 
 ```bash
-pip install fastapi-cbv
+pip install fastapi-cbvs
 ```
 
 _fastapi-cbv_ requires Python 3.11+ and FastAPI 0.165+.
